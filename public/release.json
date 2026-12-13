@@ -1,0 +1,10 @@
+{
+  "release": "2026-12-13-website",
+  "source_commit": "7341201a384fc1e315d101e66954ba9e78b73e88",
+  "features": [
+    "compact mobile homepage",
+    "native floating Moe chatbot",
+    "founder story",
+    "early access and feedback"
+  ]
+}
