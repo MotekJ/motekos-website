@@ -12,3 +12,36 @@ body{color:var(--ink);background:#fff}p,.hero p,.screen p,.screen .tile span,.su
 /* Balance the headline with the app concept without changing the original design. */
 @media(min-width:801px){.hero h1{font-size:clamp(43px,4.25vw,64px)}}
 @media(max-width:800px){.hero h1{font-size:clamp(42px,7.5vw,60px)}}
+
+/* Lighter homepage layout and persistent, user-initiated Moe chat. */
+.home-page .hero{padding:78px 0 68px}
+.home-page .section{padding:58px 0}
+.home-page .intro{margin-bottom:28px}
+.home-page .card{padding:21px}
+.home-page .card .num{margin-bottom:12px}
+.home-page .card h3{margin-bottom:8px}
+.home-page .intro p,.home-page .cta p{font-size:17px}
+.home-page .quote{font-size:clamp(28px,3.7vw,44px);margin-bottom:16px}
+.home-page .short-story{max-width:800px;margin:0 auto;text-align:center}
+.home-page .short-story p{margin:0 auto 12px}
+.home-page .compact-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.home-page .compact-duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.home-page .compact-duo article{padding:25px;border:1px solid var(--line);border-radius:12px;background:white}
+.home-page .compact-duo h3{margin:8px 0 12px}
+.home-page .compact-duo p{font-size:15px;margin-bottom:12px}
+.home-page .brief-note{font-size:14px;color:var(--muted);margin:18px 0 0}
+.moe-widget{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));right:max(18px,env(safe-area-inset-right));z-index:1000;font:15px/1.4 system-ui,-apple-system,sans-serif;color:#19364e}
+.moe-widget [hidden]{display:none!important}
+.moe-launcher{display:flex;align-items:center;gap:10px;padding:0;border:0;background:none;color:#19364e;cursor:pointer;font:inherit}
+.moe-launcher img{border-radius:15px;box-shadow:0 4px 20px #19364e30;display:block}
+.moe-greeting{background:#fff;border:1px solid #cbd9e3;border-radius:15px 15px 5px 15px;padding:10px 14px;font-size:14px;font-weight:650;box-shadow:0 3px 16px #19364e20;max-width:calc(100vw - 110px)}
+.moe-panel{width:min(385px,calc(100vw - 36px));height:min(590px,calc(100vh - 40px));height:min(590px,calc(100dvh - 40px));background:white;border:1px solid #cbd9e3;border-radius:16px;box-shadow:0 12px 48px #19364e35;display:flex;flex-direction:column;overflow:hidden}
+.moe-panel-head{background:#19364e;color:white;display:flex;align-items:center;padding:10px 12px;gap:10px;flex:none}
+.moe-panel-head div{flex:1;min-width:0}
+.moe-panel-head strong,.moe-panel-head small{display:block}
+.moe-panel-head small{color:#e0eaf2;font-size:12px}
+.moe-panel-head button{font:26px/1 system-ui;background:transparent;color:white;border:0;border-radius:5px;min-width:44px;min-height:44px;cursor:pointer}
+.moe-panel iframe{border:0;width:100%;flex:1;min-height:0;background:#fff}
+.moe-privacy{font-size:11px!important;color:#354e62!important;padding:7px 12px;margin:0;background:#f5f7f9;border-top:1px solid #cbd9e3;flex:none}
+.moe-launcher:focus-visible,.moe-panel-head button:focus-visible{outline:3px solid #ad7027;outline-offset:3px}
+@media(max-width:800px){.home-page .hero{padding:50px 0}.home-page .section{padding:42px 0}.home-page .compact-duo{grid-template-columns:1fr}.moe-widget{right:12px;bottom:max(12px,env(safe-area-inset-bottom))}.moe-panel{width:min(385px,calc(100vw - 24px));height:min(590px,calc(100dvh - 24px))}.moe-greeting{font-size:13px;padding:9px 12px}}
