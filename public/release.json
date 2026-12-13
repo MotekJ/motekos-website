@@ -1,12 +1,14 @@
 {
-  "release": "2026-12-13-retail-roadmap",
-  "base_commit": "dda5adce8e8e3145f9ddccb0572bd032ee2b99ce",
+  "release": "2026-12-13-equal-capability",
+  "base_commit": "ca51ee0056aa8833700a4f789be43f5d2dc2ed24",
   "features": [
     "compact mobile homepage",
     "native floating Moe chatbot",
     "founder story",
     "early access and feedback",
-    "complete jewelry POS and inventory roadmap",
-    "affordable all-features subscription philosophy"
+    "complete retail POS and inventory roadmap",
+    "consignment and memo as core inventory",
+    "watchmaker workflows",
+    "equal capabilities at every business size"
   ]
 }
