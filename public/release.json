@@ -1,6 +1,6 @@
 {
-  "release": "2026-12-13-independent-repair-pricing",
-  "base_commit": "c1ffdfcf3d67bac78c3620db4a5c4379f508abcc",
+  "release": "2026-12-13-native-brand-and-desktop-hero",
+  "base_commit": "756314b6dd5533bda5087d85adf85a0464bf65ac",
   "features": [
     "compact mobile homepage",
     "native floating Moe chatbot",
@@ -12,6 +12,9 @@
     "standard migration and existing tag retention",
     "future free peer community",
     "proposed integrations and optional shop-specific insurance referrals",
-    "owner-managed repair pricing and corrected integration scope"
+    "owner-managed repair pricing and corrected integration scope",
+    "refined Motek OS wordmark and native system typography",
+    "desktop hero alignment and short-viewport fit",
+    "proposed flat monthly prices and CPI frequency choices; verified-email community vote pending"
   ]
 }
