@@ -1,6 +1,6 @@
 {
-  "release": "2026-12-13-native-brand-and-desktop-hero",
-  "base_commit": "756314b6dd5533bda5087d85adf85a0464bf65ac",
+  "release": "2026-12-13-questionnaire-and-gentle-motion",
+  "base_commit": "9e9bd5ce47891bfa957f4a6e3782f95a91d170f6",
   "features": [
     "compact mobile homepage",
     "native floating Moe chatbot",
@@ -15,6 +15,8 @@
     "owner-managed repair pricing and corrected integration scope",
     "refined Motek OS wordmark and native system typography",
     "desktop hero alignment and short-viewport fit",
-    "proposed flat monthly prices and CPI frequency choices; verified-email community vote pending"
+    "proposed flat monthly prices and CPI frequency choices; verified-email community vote pending",
+    "clearly labeled two-question pricing preview and public-results area",
+    "subtle desktop parallax with mobile and reduced-motion fallback"
   ]
 }
