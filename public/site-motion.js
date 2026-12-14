@@ -1,4 +1,4 @@
-/* Motek OS: small scroll-linked offsets, without changing native scrolling. */
+/* Motek OS: stronger, bounded parallax that preserves native scrolling. */
 (() => {
   'use strict';
   const hero = document.querySelector('.home-page .hero');
@@ -20,15 +20,18 @@
     const rect = hero.getBoundingClientRect();
     if (rect.bottom > 0 && rect.top < window.innerHeight) {
       const distance = Math.max(0, -rect.top);
-      const available = Math.max(0, hero.clientHeight - copy.offsetHeight - 56);
-      copy.style.setProperty('--hero-copy-shift', clamp(distance * .15, 0, Math.min(48, available)).toFixed(2) + 'px');
-      hero.style.setProperty('--hero-backdrop-shift', clamp(distance * .06, 0, 24).toFixed(2) + 'px');
+      const heroStyle = window.getComputedStyle(hero);
+      const topPadding = parseFloat(heroStyle.paddingTop) || 0;
+      const bottomPadding = parseFloat(heroStyle.paddingBottom) || 0;
+      const available = Math.max(0, hero.clientHeight - topPadding - bottomPadding - copy.offsetHeight - 24);
+      copy.style.setProperty('--hero-copy-shift', clamp(distance * .40, 0, Math.min(128, available)).toFixed(2) + 'px');
+      hero.style.setProperty('--hero-backdrop-shift', clamp(distance * .14, 0, 56).toFixed(2) + 'px');
     }
     if (philosophy) {
       const panel = philosophy.getBoundingClientRect();
       if (panel.bottom > 0 && panel.top < window.innerHeight) {
-        const progress = (window.innerHeight / 2 - panel.top - panel.height / 2) * .06;
-        philosophy.style.setProperty('--philosophy-backdrop-shift', clamp(progress, -24, 24).toFixed(2) + 'px');
+        const progress = (window.innerHeight / 2 - panel.top - panel.height / 2) * .14;
+        philosophy.style.setProperty('--philosophy-backdrop-shift', clamp(progress, -56, 56).toFixed(2) + 'px');
       }
     }
   }
@@ -49,3 +52,4 @@
   window.addEventListener('pageshow', configure);
   configure();
 })();
+
