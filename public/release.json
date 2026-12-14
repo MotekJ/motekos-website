@@ -1,14 +1,15 @@
 {
-  "release": "2026-12-13-equal-capability",
-  "base_commit": "ca51ee0056aa8833700a4f789be43f5d2dc2ed24",
+  "release": "2026-12-13-fair-service-and-migration",
+  "base_commit": "3c62f94ea5bd79def3cabdccf307c1728b97311d",
   "features": [
     "compact mobile homepage",
     "native floating Moe chatbot",
     "founder story",
     "early access and feedback",
-    "complete retail POS and inventory roadmap",
-    "consignment and memo as core inventory",
-    "watchmaker workflows",
-    "equal capabilities at every business size"
+    "retail POS, inventory, consignment and watchmaker roadmap",
+    "bold non-underlined links",
+    "all-feature subscription and planned CPI-linked pricing",
+    "standard migration and existing tag retention",
+    "future free peer community"
   ]
 }
