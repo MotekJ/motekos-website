@@ -1,6 +1,6 @@
 {
-  "release": "2026-12-14-subscription-and-usage",
-  "base_commit": "a57bb769582b4079ea37e58dec6a4af72f3e613f",
+  "release": "2026-12-14-continuous-usage",
+  "base_commit": "9c8c8fd262a96cad1c368dc4a15854fd54f40a1d",
   "features": [
     "compact mobile homepage",
     "native floating Moe chatbot",
@@ -19,6 +19,6 @@
     "clearly labeled two-question pricing preview and public-results area",
     "subtle desktop parallax with mobile and reduced-motion fallback",
     "stronger bounded desktop hero and decorative parallax",
-    "proposed usage allowances with upfront pricing for optional extra call or text blocks"
+    "proposed monthly allowance with uninterrupted calls and texts and itemized additional usage at disclosed rates"
   ]
 }
