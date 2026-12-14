@@ -107,3 +107,22 @@ a,a:hover,a:focus-visible,a:visited{text-decoration:none;font-weight:650}
 a.logo{font-weight:650}a.btn{font-weight:650}
 a:not(.btn):hover{filter:brightness(.82)}.dark a:not(.btn):hover{filter:brightness(1.18)}
 a:focus-visible{outline:3px solid #ad7027;outline-offset:4px}
+
+/* Proposed integrations use native disclosures so the list works without scripts. */
+.home-page .integration-layout{display:grid;grid-template-columns:minmax(0, .89fr) minmax(0,1.11fr);align-items:start;gap:clamp(32px,6vw,82px)}
+.integration-intro h2{font-size:clamp(34px,4vw,48px);text-wrap:balance}
+.integration-intro p{font-size:16px;line-height:1.55;margin-bottom:15px}
+.integration-intro .textlink{display:inline-block;font-size:15px;padding:14px 0 4px}
+.integration-list{border-top:1px solid var(--line)}
+.integration-list details{padding:0}
+.integration-list summary{padding:15px 3px;display:flex;gap:14px;justify-content:space-between;align-items:center;list-style:none;line-height:1.4;font-size:16px;font-weight:650}
+.integration-list summary::-webkit-details-marker{display:none}
+.integration-list summary::after{content:"";flex:none;width:8px;height:8px;border:solid var(--blue);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 6px 4px 0}
+.integration-list details[open] summary::after{transform:rotate(225deg);margin:5px 6px 0 0}
+.integration-list summary:hover,.integration-list details[open] summary{color:#145784}
+.integration-list p{margin:0 20px 14px 3px;line-height:1.55;font-size:15px}
+.integration-list summary:focus-visible{outline-offset:-3px;border-radius:4px}
+@media(min-width:801px){.home-page nav .links{gap:clamp(12px,1.18vw,16px);font-size:14px}.home-page nav .btn{padding:10px 16px}}
+@media(min-width:801px) and (max-width:1130px){.home-page nav .links{gap:12px;font-size:13px}.home-page nav .btn{padding:10px 14px}}
+@media(min-width:801px) and (max-width:1050px){.home-page nav .links a:not(.btn){display:none}.home-page .mobile-links{display:flex;gap:12px 20px;flex-wrap:wrap;padding:0 30px 14px;font-size:14px}}
+@media(max-width:800px){.home-page .integration-layout{grid-template-columns:1fr;gap:16px}.integration-intro p{font-size:15px;margin:0 0 12px}.integration-list summary{font-size:15px;padding:13px 2px}.integration-list p{margin-right:10px;font-size:14px}.integration-intro .textlink{font-size:14px;padding-top:10px}}

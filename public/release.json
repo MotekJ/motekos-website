@@ -1,6 +1,6 @@
 {
-  "release": "2026-12-13-fair-service-and-migration",
-  "base_commit": "3c62f94ea5bd79def3cabdccf307c1728b97311d",
+  "release": "2026-12-13-proposed-integrations",
+  "base_commit": "db661cb14bf851dad5031f6b911f34c0a1f606ed",
   "features": [
     "compact mobile homepage",
     "native floating Moe chatbot",
@@ -10,6 +10,7 @@
     "bold non-underlined links",
     "all-feature subscription and planned CPI-linked pricing",
     "standard migration and existing tag retention",
-    "future free peer community"
+    "future free peer community",
+    "proposed integrations and optional shop-specific insurance referrals"
   ]
 }
