@@ -1,6 +1,6 @@
 {
-  "release": "2026-12-13-proposed-integrations",
-  "base_commit": "db661cb14bf851dad5031f6b911f34c0a1f606ed",
+  "release": "2026-12-13-independent-repair-pricing",
+  "base_commit": "c1ffdfcf3d67bac78c3620db4a5c4379f508abcc",
   "features": [
     "compact mobile homepage",
     "native floating Moe chatbot",
@@ -11,6 +11,7 @@
     "all-feature subscription and planned CPI-linked pricing",
     "standard migration and existing tag retention",
     "future free peer community",
-    "proposed integrations and optional shop-specific insurance referrals"
+    "proposed integrations and optional shop-specific insurance referrals",
+    "owner-managed repair pricing and corrected integration scope"
   ]
 }
