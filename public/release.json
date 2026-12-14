@@ -1,6 +1,6 @@
 {
-  "release": "2026-12-13-stronger-desktop-parallax",
-  "base_commit": "b61007336062c056ff27141c7b8095384c4f8913",
+  "release": "2026-12-14-subscription-and-usage",
+  "base_commit": "a57bb769582b4079ea37e58dec6a4af72f3e613f",
   "features": [
     "compact mobile homepage",
     "native floating Moe chatbot",
@@ -15,9 +15,10 @@
     "owner-managed repair pricing and corrected integration scope",
     "refined Motek OS wordmark and native system typography",
     "desktop hero alignment and short-viewport fit",
-    "proposed flat monthly prices and CPI frequency choices; verified-email community vote pending",
+    "proposed monthly base prices and CPI frequency choices, with verified-email community vote pending",
     "clearly labeled two-question pricing preview and public-results area",
     "subtle desktop parallax with mobile and reduced-motion fallback",
-    "stronger bounded desktop hero and decorative parallax"
+    "stronger bounded desktop hero and decorative parallax",
+    "proposed usage allowances with upfront pricing for optional extra call or text blocks"
   ]
 }
