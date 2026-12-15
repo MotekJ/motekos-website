@@ -20,11 +20,6 @@
     const rect = hero.getBoundingClientRect();
     if (rect.bottom > 0 && rect.top < window.innerHeight) {
       const distance = Math.max(0, -rect.top);
-      const heroStyle = window.getComputedStyle(hero);
-      const topPadding = parseFloat(heroStyle.paddingTop) || 0;
-      const bottomPadding = parseFloat(heroStyle.paddingBottom) || 0;
-      const available = Math.max(0, hero.clientHeight - topPadding - bottomPadding - copy.offsetHeight - 24);
-      copy.style.setProperty('--hero-copy-shift', clamp(distance * .40, 0, Math.min(128, available)).toFixed(2) + 'px');
       hero.style.setProperty('--hero-backdrop-shift', clamp(distance * .14, 0, 56).toFixed(2) + 'px');
     }
     if (philosophy) {
@@ -53,3 +48,11 @@
   configure();
 })();
 
+(() => {
+ const panel=document.querySelector('.home-page .hero-grid>.screen');
+ if(!panel || !window.ResizeObserver)return;
+ const grid=panel.parentElement;
+ const size=()=>grid.style.setProperty('--preview-height',panel.offsetHeight+'px');
+ size();
+ new ResizeObserver(size).observe(panel);
+})();
