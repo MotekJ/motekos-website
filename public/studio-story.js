@@ -51,9 +51,43 @@ $('.eyebrow').textContent=tag;$('h2').innerHTML=first+'<em>'+second+'</em>';$('p
  $('#site').href=subject.link;$('#site').textContent=cta;
 $('dialog span').textContent=subject.name;filmIndex=idx
 
- demo.innerHTML='<div class="panel"><div class="row"><span class="small">Job 1048</span><span class="number">Pair of diamond drops</span></div><img class="ear" width="860" height="558" src="/earrings.webp" alt="A pair of diamond drop earrings" loading="lazy" decoding="async" fetchpriority="low"><div class="labels" aria-hidden="true"><span>Left</span><span>Right</span></div><div class="settings" aria-label="Job stage"></div><div class="readout" aria-live="polite"></div></div>'
- let state=0,change=0
- picker(['Intake','At the bench','Pickup'],i=>{$('.labels').innerHTML=['<span>Left</span><span>Right</span>','<span>New post</span><span>Match only</span>','<span>Checked</span><span>Checked</span>'][i];$('.readout').innerHTML=['<b>Pair received.</b> Both earrings are photographed and tagged under the same job number.','<b>Left earring only.</b> Match the length and position of the post on the right earring.','<b>Both accounted for.</b> Compare the pair with the intake photos, then return both pieces.'][i]})
+ demo.innerHTML='<div class="panel"><div class="row"><span class="small">Job 1048</span><span class="number">Pair of diamond drops</span></div><canvas class="ear" width="860" height="558" role="img" aria-label="A pair of diamond drop earrings"></canvas><div class="labels" aria-hidden="true"><span>Left</span><span>Right</span></div><div class="settings" aria-label="Job stage"></div><div class="readout" aria-live="polite"></div></div>'
+ const cv=$('.ear')
+ let inView=false, loading, paint, started=false, state=0, generation=0
+ const quiet=()=>pref.matches||navigator.connection?.saveData
+ function stop(){generation++;cancelAnimationFrame(raf)}
+ function still(){
+  stop()
+  const id=generation,img=new Image()
+  img.onload=()=>{if(id===generation){loading=null;paint=null;cv.width=860;cv.height=558;cv.getContext('2d').drawImage(img,0,0)}}
+  img.src='/earrings.webp'
+ }
+ async function swing(){
+  if(!inView||box.open||document.hidden)return
+  stop()
+  started=true
+  if(quiet()){still();return}
+  const id=generation
+  try {paint=await(loading||=import('/diamond-motion.js').then(m=>m.makeDrops(cv)))}
+  catch(e){if(id===generation)still();return}
+  if(id!==generation||!inView||document.hidden||box.open)return
+
+  const begin=performance.now()
+  let prev=-60
+  function step(now){
+   if(id!==generation||!inView||document.hidden||box.open||quiet())return
+   if(now-prev>=40){paint((now-begin)/1000,state);prev=now}
+   if(now-begin<4650)raf=requestAnimationFrame(step)
+  }
+  step(begin)
+ }
+ new IntersectionObserver(([e])=>{inView=e.isIntersecting;if(!inView)stop();else if(!started||!paint)swing()},{threshold:.15}).observe(cv)
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else if(inView&&!paint)swing()})
+ pref.addEventListener('change',()=>{if(inView)swing()})
+ v.addEventListener('play',stop)
+ box.addEventListener('close',()=>{if(!paint)swing()})
+
+ picker(['Intake','At the bench','Pickup'],i=>{state=i;swing();$('.labels').innerHTML=['<span>Left</span><span>Right</span>','<span>New post</span><span>Match only</span>','<span>Checked</span><span>Checked</span>'][i];$('.readout').innerHTML=['<b>Pair received.</b> Both earrings are photographed and tagged under the same job number.','<b>Left earring only.</b> Match the length and position of the post on the right earring.','<b>Both accounted for.</b> Compare the pair with the intake photos, then return both pieces.'][i]})
 
 }
 $('#watch').onclick=()=>{v.src="/diamond-drops.mp4";layoutMovie(filmIndex);box.showModal();v.currentTime=0;v.play().catch(()=>{})};$('dialog button').onclick=()=>box.close();box.onclose=()=>{v.pause();v.removeAttribute("src");v.load()};box.onclick=e=>{if(e.target===box)box.close()};show();
