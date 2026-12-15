@@ -48,11 +48,3 @@
   configure();
 })();
 
-(() => {
- const panel=document.querySelector('.home-page .hero-grid>.screen');
- if(!panel || !window.ResizeObserver)return;
- const grid=panel.parentElement;
- const size=()=>grid.style.setProperty('--preview-height',panel.offsetHeight+'px');
- size();
- new ResizeObserver(size).observe(panel);
-})();
