@@ -1,0 +1,4 @@
+(()=>{const input=document.querySelector('#find30');
+if(input){input.parentElement.hidden=false;const cards=[...document.querySelectorAll('.resource-card')];input.oninput=()=>{let total=0;for(const card of cards){card.hidden=!card.textContent.toLowerCase().includes(input.value.trim().toLowerCase());if(!card.hidden)total++}document.querySelector('#count30').textContent=total?total+' guide'+(total===1?'':'s'):'No matches. Try “repair” or “inventory”.'}}
+const toc=document.querySelector('.toc30');if(toc){toc.addEventListener('click',e=>{if(e.target.closest('a'))toc.open=false});const back=document.querySelector('.up30');if(back)back.onclick=()=>{toc.open=true;toc.querySelector('summary').focus()}}
+})();
