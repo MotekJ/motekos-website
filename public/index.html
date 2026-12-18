@@ -14,7 +14,7 @@ if (navigator.globalPrivacyControl !== true && navigator.doNotTrack !== '1') {
 </script></head><body class="home-page"><a class="skip" href="#top">Skip to content</a>
 <header><nav aria-label="Main navigation" class="wrap"><a class="logo" aria-label="Motek OS home" href="#top">motek<span>OS</span><sup>™</sup></a><div class="links"><a href="#examples">Demo</a><a href="#platform">How it works</a><a href="#integrations">Integrations</a><a href="#pricing">Pricing</a><a href="/resources/">Guides</a><a class="btn" href="#early">Early access</a></div></nav><div class="mobile-links"><a href="#examples">Demo</a><a href="#platform">How it works</a><a href="#pricing">Pricing</a></div></header>
 <main id="top"><section class="hero" id="workshop"><div class="wrap hero-grid">
-<div class="hero-copy"><div class="eyebrow">Motek OS · Built by jewelers</div><h1>Run your jewelry shop<br> <em>in one place.</em></h1><p>Motek OS brings repairs, custom orders, sales and inventory together. When a customer calls, look up their name to see what they bought, what’s at the bench and what’s ready for pickup.</p><div class="actions"><a class="btn" href="#early">Join early access</a><a class="btn secondary" href="#examples">Try the demo ↓</a></div><div class="note">We’re testing repairs first. Custom orders, sales and inventory come next.</div></div>
+<div class="hero-copy"><div class="eyebrow">Motek OS · Built by jewelers</div><h1>Run your<br> jewelry shop<br> <em>in one place.</em></h1><p>Track repairs, custom orders, sales and inventory with Motek OS. Look up a customer to see what they bought and what’s still at the bench.</p><div class="actions"><a class="btn" href="#early">Join early access</a><a class="btn secondary" href="#examples">Try the demo ↓</a></div><div class="note">We’re testing repairs first. Custom orders, sales and inventory come next.</div></div>
 <div id="examples" class="screen" role="region" aria-label="Interactive examples of planned workflows">
 <div class="screen-head"><b>Follow a job</b><span>Interactive preview</span></div>
 <div class="paths" aria-label="Choose an example" role="group"><button aria-pressed="true">Repair</button><button aria-pressed="false">Custom</button><button aria-pressed="false">Inventory</button></div>
@@ -74,7 +74,11 @@ let path=0,step=0,timer=null;
 function stop(){clearTimeout(timer);timer=null;q('#playDemo').textContent=step===2?'↻ Replay':'▶ Play example'}
 function render(){
 let [ref,title,art,steps]=stories[path],[detail,where,heading,copy]=steps[step];
-q('#jewel').innerHTML=art;
+const screen=document.getElementById('examples');screen.dataset.kind=path;screen.dataset.phase=step;
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches && screen.animate){
+q('.piece svg').animate([{transform:'translateY(6px) rotate(-9deg) scale(.88)'},{transform:'translateY(0) rotate(0) scale(1)'}],{duration:430,easing:'ease-out'});
+q('#scene').animate([{transform:'translateX(9px)',opacity:.6},{transform:'none',opacity:1}],{duration:240})
+}q('#jewel').innerHTML=art;
 for(const [s,v] of Object.entries({'#refno':ref,'#pieceName':title,'#detail':detail,'#stepno':(step+1)+' / 3 · '+where,'#scene h3':heading,'#explain':copy}))q(s).textContent=v;
 buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(path===i)));
 q('.rail').querySelectorAll('i').forEach((el,i)=>el.classList.toggle('lit',i<=step));
@@ -110,27 +114,49 @@ body.home-page #workshop{background:linear-gradient(120deg,#fcf9f2,#f5f8fb 63%,#
 #pricing .survey26{margin-top:26px;background:white;padding:20px;border-radius:16px}.motek-plans strong{font-size:2.25rem;display:block;color:#10695f;margin-bottom:14px}.motek-plans small{font-size:1rem;font-weight:400}.survey26 a{text-decoration:underline}#pricing-results{scroll-margin-top:125px}@media(max-width:600px){#pricing .survey26{padding:14px 8px}}
 .home-page #early{background:#e5f2ee}.home-page :is(#platform,#film,#pricing,#integrations,#early,#commerce,#wholesale){scroll-margin-top:108px}
 @media(max-width:900px){.journey{grid-template-columns:1fr;gap:10px}#philosophy .wrap{display:block}.home-page .mobile-links{justify-content:space-evenly;gap:6px;padding:6px}.mobile-links a{font-size:13px}.mobile-links .btn{padding:7px 9px}#workshop .hero-copy h1{font-size:clamp(36px,8.6vw,54px)}#workshop .actions{gap:7px}#workshop .actions a{font-size:14px;padding:11px 13px}#workshop #examples{padding:13px}#workshop .screen-head{gap:6px}}
-</style><section id="platform" class="flow26"><div class="wrap"><div class="eyebrow">Inside the repair pilot</div><h2>How a ring sizing works</h2><div class="journey">
-<article><b>01 &nbsp; / &nbsp; Counter</b><h3>What came in?</h3><p>Find the customer by phone. Take a photo, note the loose stone and record the requested size on one ticket.</p></article>
-<article><b>02 &nbsp; / &nbsp; Bench</b><h3>What’s approved?</h3><p>Scan the label to see the approved sizing. If the stone needs extra work, flag it for review before proceeding.</p></article>
-<article><b>03 &nbsp; / &nbsp; Pickup</b><h3>Is it ready?</h3><p>The jeweler requests a final check. The counter team can see when a supervisor clears the ring for pickup.</p></article></div>
+</style><style>body.home-page #workshop{background:radial-gradient(ellipse at 90% 24%,#b2e6f6,transparent 51%),radial-gradient(ellipse at 70% 92%,#a2f1dc,transparent 45%),linear-gradient(135deg,#fff4de,#fffaf2 40%,#daf5ff)}
+#workshop .hero-copy .btn:not(.secondary),#early .btn:not(.secondary){background:#124ac0;color:white}
+#workshop #examples{border:1px solid #c2dce5;box-shadow:0 18px 46px #09476528,0 3px 0 #9ccac8;--ink:#056960;--glow:#23958e}
+#workshop #examples[data-kind="1"]{--ink:#6840a2;--glow:#a56ed9}
+#workshop #examples[data-kind="2"]{--ink:#a84128;--glow:#de7444}
+#examples .piece{background:radial-gradient(ellipse at 16% 12%,var(--glow),transparent 72%),linear-gradient(120deg,var(--ink),#0a213b);position:relative;overflow:hidden}
+#examples button[aria-pressed=true],#workshop #examples #playDemo,#examples .rail i.lit,#examples .rail i:first-child{background:var(--ink);border-color:var(--ink)}
+#examples #stepno{color:var(--ink)}
+#examples .rail i{transition:background .3s}
+#platform article,#commerce article,.motek-plans article{--accent:#075e58;--wash:#ddf7ef;--tint:#a5ebd7}
+.journey article:nth-child(2),.motek-plans article:nth-child(2){--accent:#6339a0!important;--wash:#f2eaff!important;--tint:#dcc6ff!important}
+.journey article:nth-child(3),.motek-plans article:nth-child(3){--accent:#983e21!important;--wash:#ffefdf!important;--tint:#ffcd9c!important}
+#platform article{border:none;padding:0}
+.journey .mark26{width:68px;height:68px;display:block;border-radius:22px;padding:12px;background:var(--wash);color:var(--accent);margin:0 0 18px}
+.journey article b,.journey article a,.motek-plans article strong{color:var(--accent)}
+#commerce{background:#102e48;color:white}#commerce h2{color:white}#commerce .eyebrow{color:#96f3da}
+#commerce article,.motek-plans article{background:var(--wash);color:#0f2941;border:none}
+#commerce article p,#commerce article h3{color:#102a42}
+#commerce .mark26{background:var(--tint)}
+#philosophy{background:linear-gradient(120deg,#134989,#105968)}
+.apps26{padding:0;list-style:none}.apps26 li{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:12px 15px;border-radius:10px;background:#ddf7ef;margin:7px 0;font-size:16px}.apps26 li:nth-child(2){background:#f2eaff}.apps26 li:last-child{background:#ffefdf}
+#pricing{background:#f5f8fc}.motek-plans article{border-top:5px solid var(--accent)}
+@media(max-width:900px){.journey .mark26{width:48px;height:48px;padding:9px;float:left;border-radius:14px;margin:0 14px 10px 0}.journey h3{margin:5px 0 10px;font-size:21px}.journey p{clear:both}#commerce article{padding:18px}#platform article{padding:14px 0;border-bottom:1px solid #dee8ed}}
+@media(prefers-reduced-motion:no-preference){.mark26.draw26 path{stroke-dasharray:1;animation:draw26 .95s ease-out}.journey article:nth-child(2) .mark26 path{animation-delay:.12s;animation-fill-mode:backwards}.journey article:nth-child(3) .mark26 path{animation-delay:.24s;animation-fill-mode:backwards}@keyframes draw26{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}#examples .piece:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 38%,#ffffff35,transparent 62%);animation:glint26 1.2s .4s backwards;transform:translateX(110%);pointer-events:none}@keyframes glint26{from{transform:translateX(-110%)}to{transform:translateX(110%)}}}
+#workshop .hero-copy h1{text-wrap:balance}#workshop .hero-copy h1 em{white-space:nowrap}#commerce .journey article{background:var(--wash)}@media(max-width:380px){#workshop .hero-copy h1{font-size:34px}}</style><section id="platform" class="flow26"><div class="wrap"><div class="eyebrow">Inside the repair pilot</div><h2>From a size 6 to a 7</h2><div class="journey">
+<article><svg class="mark26" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M9 20h12l5-7h16l5 7h9v30H9z M44 35a11 11 0 1 1-22 0 11 11 0 1 1 22 0 M48 26h2"/></svg><b>01 &nbsp; / &nbsp; Counter</b><h3>Photograph the ring</h3><p>Save the photo, new size and pickup date on the customer’s ticket.</p></article>
+<article><svg class="mark26" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M8 21V10h12M44 10h12v11M8 43v11h12M44 54h12V43M16 21v22m6-22v22m4-22v22m8-22v22m5-22v22m8-22v22M5 32h54"/></svg><b>02 &nbsp; / &nbsp; Bench</b><h3>Scan the job bag</h3><p>Check the approved size. Spot a worn prong? Flag it before doing extra work.</p></article>
+<article><svg class="mark26" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M12 24h40l4 31H8zM23 26v-9a9 9 0 0 1 18 0v9M23 39l6 6 13-13"/></svg><b>03 &nbsp; / &nbsp; Pickup</b><h3>Check the fit</h3><p>Once the supervisor checks the size and finish, the counter sees “Ready for pickup.”</p></article></div>
 <a class="textlink" href="/resources/jewelry-repair-intake-workflow/">Read the repair intake guide →</a></div></section>
 <section id="commerce" class="flow26"><div class="wrap"><div class="eyebrow">Beyond the repair pilot · Planned features</div><h2>What else happens in your shop?</h2>
-<div class="journey"><article><b>Custom design</b><h3>Which sketch did they approve?</h3><p>Keep stone measurements and the approved design with the work order through casting and setting.</p><a href="#examples" data-demo="1">Follow a pendant →</a></article>
-<article><b>In store &amp; online</b><h3>Did the last pair sell?</h3><p>Use the stock number at checkout to connect a sale in your store with the same item online.</p><a href="#examples" data-demo="2">Follow a pair of hoops →</a></article>
-<article id="wholesale"><b>Wholesale repairs</b><h3>Which store sent this piece?</h3><p>Track each item in a batch by retailer, job number and return status. Keep trade pricing separate.</p><a href="/retail-pos-inventory/">Explore sales and inventory →</a></article></div></div></section>
+<div class="journey"><article><svg class="mark26" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M12 48l3-11L45 7l9 9-30 30zM15 37l9 9M39 13l9 9M9 56h46"/></svg><b>Custom design</b><h3>Which sketch did they approve?</h3><p>Keep stone measurements and the approved design with the work order through casting and setting.</p><a href="#examples" data-demo="1">Follow a pendant →</a></article>
+<article><svg class="mark26" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M25 10H9v18l26 26 18-18zM21 20a3 3 0 1 1-6 0 3 3 0 1 1 6 0M35 10l24 24"/></svg><b>In store &amp; online</b><h3>Did the last pair sell?</h3><p>Use the stock number at checkout to connect a sale in your store with the same item online.</p><a href="#examples" data-demo="2">Follow a pair of hoops →</a></article>
+<article id="wholesale"><svg class="mark26" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M8 19L32 8l24 11v27L32 57 8 46zM8 19l24 12 24-12M32 31v26M20 14l24 11v10"/></svg><b>Wholesale repairs</b><h3>Which store sent this piece?</h3><p>Track each item in a batch by retailer, job number and return status. Keep trade pricing separate.</p><a href="/retail-pos-inventory/">Explore sales and inventory →</a></article></div></div></section>
 <section id="philosophy" class="flow26"><div class="wrap"><div><div class="eyebrow">Built at Motek Jewelry in Airmont, NY</div><h2>“Is my ring ready?”</h2><p>Look up the customer’s phone number. You can see whether the ring is still at the bench, waiting for a final check or ready to go home.</p></div><a class="btn" href="#film">Watch the walkthrough ↓</a></div></section>
 <script>document.querySelectorAll('[data-demo]').forEach(a=>a.addEventListener('click',()=>{const b=document.querySelectorAll('#examples .paths button')[+a.dataset.demo];b.click();b.focus({preventScroll:true})}))</script><studio-story id="film" style="display:block"></studio-story><script defer src="/studio-story.js"></script>
 
 
-<section class="section" id="our-story" aria-labelledby="our-story-title"><div class="wrap short-story"><div class="eyebrow">Three generations of craftsmanship</div><h2 id="our-story-title">Why we’re building Motek OS</h2><p>Founded by a third-generation jeweler and founder of <a href="https://mymotek.com/">Motek Jewelry Design Studio</a> in Airmont, New York. Our experience at the counter and bench shapes every workflow.</p><div class="compact-links"><a class="textlink" href="https://mymotek.com/pages/about">Our jewelry heritage</a><a class="textlink" href="https://mymotek.com/pages/trade-professional-services">Professional bench services</a><a class="textlink" href="/founders-desk/why-we-are-building-motek-os/">Our founder's story</a></div></div></section><section class="section" id="integrations" aria-labelledby="integrations-title">
+<section class="section" id="our-story" aria-labelledby="our-story-title"><div class="wrap short-story"><div class="eyebrow">Three generations of craftsmanship</div><h2 id="our-story-title">Why we’re building Motek OS</h2><p>We built our first repair ticket around the way we work at <a href="https://mymotek.com/">Motek Jewelry</a> in Airmont, NY. A photo, the customer’s instructions and the due date follow the piece from the counter to the bench.</p><div class="compact-links"><a class="textlink" href="https://mymotek.com/pages/about">Our jewelry heritage</a><a class="textlink" href="https://mymotek.com/pages/trade-professional-services">Professional bench services</a><a class="textlink" href="/founders-desk/why-we-are-building-motek-os/">Our founder's story</a></div></div></section><section class="section" id="integrations" aria-labelledby="integrations-title">
   <div class="wrap integration-layout">
     <div class="integration-intro">
       <div class="eyebrow">On the roadmap</div>
       <h2 id="integrations-title">Will it work with my tools?</h2>
-      <p>We’re starting with three tasks that often mean typing the same details twice.</p>
-      <p><strong>Square</strong> for payments<br><strong>Shopify</strong> for stock and orders<br><strong>QuickBooks Online</strong> for bookkeeping</p><p>These connections are planned. No partnerships are implied.</p>
-      <p class="brief-note">Every plan would include access to supported integrations. Usage limits would vary. Outside providers may charge separately.</p>
+      <p>Here’s what we’re connecting first.</p><ul class="apps26"><li><strong>Square</strong>Payments</li><li><strong>Shopify</strong>Stock &amp; orders</li><li><strong>QuickBooks Online</strong>Bookkeeping</li></ul>
       <a class="textlink" href="https://form.jotform.com/263466254754061">Tell us what your shop uses →</a>
     </div>
     <div class="integration-list">
@@ -184,4 +210,4 @@ body.home-page #workshop{background:linear-gradient(120deg,#fcf9f2,#f5f8fb 63%,#
 <footer><div class="wrap"><div><b>Motek OS™</b><br/>Independent jewelry business software.</div><div>Built by jewelers, for jewelers.</div><div><a href="/resources/">Blog &amp; resources</a> · <a href="/founders-desk/">Founder's Desk</a> · <a href="#integrations">Integrations</a> · <a href="/privacy/">Privacy</a><br/><a href="#top">Back to top ↑</a></div></div></footer><script src='https://cdn.jotfor.ms/agent/embedjs/01a270ea50b070018e79d7751152ffd823b4/embed.js'>
 </script>
 <script src="/site-motion.js?v=20261214-left2" defer></script>
-</body></html>
+<script>if('IntersectionObserver'in window){const pen=new IntersectionObserver(rows=>rows.forEach(r=>{if(r.isIntersecting){r.target.classList.add('draw26');pen.unobserve(r.target)}}));document.querySelectorAll('.mark26').forEach(icon=>pen.observe(icon))}</script></body></html>
